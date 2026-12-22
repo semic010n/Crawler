@@ -61,7 +61,7 @@ public class CrawlRunEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    protected CrawlRunEntity() {
+    public CrawlRunEntity() {
     }
 
     public UUID getId() {
