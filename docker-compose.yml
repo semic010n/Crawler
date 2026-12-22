@@ -1,0 +1,31 @@
+name: crawler
+
+services:
+  crawler-db:
+    image: postgres:17
+    container_name: crawler-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: crawler
+      POSTGRES_USER: crawler_admin
+      POSTGRES_PASSWORD: ${CRAWLER_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5447:5432"
+
+    volumes:
+      - crawler_db_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U crawler_admin -d crawler"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  crawler_db_data:

@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: crawler
+  config:
+    import: optional:file:.env[.properties]
 
   datasource:
     url: ${CRAWLER_DB_URL:jdbc:postgresql://localhost:5447/crawler}
@@ -41,5 +43,5 @@ app:
       - jp2
 
     esdi:
-      base-url: ${ESDI_BASE_URL:http://esdi-backend:8080}
+      base-url: ${ESDI_BASE_URL:http://localhost:18080}
       api-key: ${ESDI_API_KEY:change-me}
