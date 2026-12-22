@@ -165,11 +165,16 @@ return normalizedRoot.isBlank()
     }
 
     private CrawlRunResponse toResponse(
-            CrawlRunEntity crawlRun) {
+        CrawlRunEntity crawlRun) {
 
-        return new CrawlRunResponse(
-                crawlRun.getId(),
-                crawlRun.getRootPath(),
+    String root = crawlRun.getRootPath() == null
+            || crawlRun.getRootPath().isBlank()
+                    ? "."
+                    : crawlRun.getRootPath();
+
+    return new CrawlRunResponse(
+            crawlRun.getId(),
+            root,
                 crawlRun.getCategoryId(),
                 crawlRun.getLocationDivisionId(),
                 crawlRun.isDryRun(),

@@ -41,6 +41,7 @@ app:
       - gpkg
       - geojson
       - jp2
+      - gdb
 
     esdi:
       base-url: ${ESDI_BASE_URL:http://localhost:18080}
