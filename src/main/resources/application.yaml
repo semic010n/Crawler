@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: crawler
+
+  datasource:
+    url: ${CRAWLER_DB_URL:jdbc:postgresql://localhost:5447/crawler}
+    username: ${CRAWLER_DB_USER:crawler_admin}
+    password: ${CRAWLER_DB_PASSWORD:change-me}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  crawler:
+    data-dir: ${DATA_DIR}
+    workers: ${WORKERS:3}
+    stable-seconds: ${STABLE_SECONDS:60}
+    max-missing-percent: ${MAX_MISSING_PERCENT:20}
+
+    dataset-extensions:
+      - tif
+      - tiff
+      - zip
+      - shp
+      - gpkg
+      - geojson
+      - jp2
+
+    esdi:
+      base-url: ${ESDI_BASE_URL:http://esdi-backend:8080}
+      api-key: ${ESDI_API_KEY:change-me}
