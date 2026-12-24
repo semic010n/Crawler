@@ -1,16 +1,18 @@
 package com.esdi.crawler.persistence;
 
+import java.time.Instant;
+import java.util.UUID;
+
 import com.esdi.crawler.crawl.ClassificationStatus;
 import com.esdi.crawler.crawl.CrawlItemStatus;
 import com.esdi.crawler.crawl.DatasetKind;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import java.time.Instant;
-import java.util.UUID;
 
 @Entity
 @Table(name = "crawl_items")
@@ -47,6 +49,9 @@ public class CrawlItemEntity {
 
     @Column(name = "dataset_id")
     private Long datasetId;
+
+    @Column(name = "intake_id")
+    private UUID intakeId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "classification_status")
@@ -187,5 +192,13 @@ public class CrawlItemEntity {
 
     public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public UUID getIntakeId() {
+        return intakeId;
+    }
+
+    public void setIntakeId(UUID intakeId) {
+        this.intakeId = intakeId;
     }
 }

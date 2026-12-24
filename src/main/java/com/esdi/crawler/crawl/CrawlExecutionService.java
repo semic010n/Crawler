@@ -1,10 +1,12 @@
 package com.esdi.crawler.crawl;
 
-import com.esdi.crawler.persistence.CrawlRunEntity;
-import com.esdi.crawler.persistence.CrawlRunRepository;
 import java.io.IOException;
 import java.util.UUID;
+
 import org.springframework.stereotype.Service;
+
+import com.esdi.crawler.persistence.CrawlRunEntity;
+import com.esdi.crawler.persistence.CrawlRunRepository;
 
 @Service
 public class CrawlExecutionService {
@@ -13,17 +15,20 @@ public class CrawlExecutionService {
     private final CrawlRunStateService crawlRunStateService;
     private final CrawlItemRecorder crawlItemRecorder;
     private final DatasetScanner datasetScanner;
+    private final CrawlRegistrationService crawlRegistrationService;
 
     public CrawlExecutionService(
             CrawlRunRepository crawlRunRepository,
             CrawlRunStateService crawlRunStateService,
             CrawlItemRecorder crawlItemRecorder,
-            DatasetScanner datasetScanner) {
+            DatasetScanner datasetScanner,
+            CrawlRegistrationService crawlRegistrationService) {
 
         this.crawlRunRepository = crawlRunRepository;
         this.crawlRunStateService = crawlRunStateService;
         this.crawlItemRecorder = crawlItemRecorder;
         this.datasetScanner = datasetScanner;
+        this.crawlRegistrationService = crawlRegistrationService;
     }
 
     public void execute(UUID crawlId) {
@@ -37,16 +42,17 @@ public class CrawlExecutionService {
                     .orElseThrow(() -> new IllegalStateException(
                             "Crawl not found: " + crawlId));
 
-            if (!crawlRun.isDryRun()) {
-                throw new IllegalStateException(
-                        "Only dry runs are supported at this stage.");
-            }
+            
 
             datasetScanner.scan(
                     crawlRun.getRootPath(),
                     candidate -> crawlItemRecorder.record(
                             crawlId,
                             candidate));
+
+                            if (!crawlRun.isDryRun()) {
+    crawlRegistrationService.registerDiscovered(crawlRun);
+}
 
             crawlRunStateService.markCompleted(crawlId);
 
